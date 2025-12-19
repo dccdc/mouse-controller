@@ -19,17 +19,22 @@ class MouseRecorder:
         
     def start_recording(self):
         """开始录制"""
-        self.events = []
-        self.is_recording = True
-        self.start_time = time.time()
-        
-        # 创建监听器
-        self.listener = mouse.Listener(
-            on_move=self._on_move,
-            on_click=self._on_click,
-            on_scroll=self._on_scroll
-        )
-        self.listener.start()
+        try:
+            self.events = []
+            self.is_recording = True
+            self.start_time = time.time()
+            
+            # 创建监听器
+            self.listener = mouse.Listener(
+                on_move=self._on_move,
+                on_click=self._on_click,
+                on_scroll=self._on_scroll
+            )
+            self.listener.start()
+            return True
+        except Exception as e:
+            self.is_recording = False
+            raise Exception(f"启动录制失败: {str(e)}\n\n在 macOS 上，请确保：\n1. 在「系统设置 → 隐私与安全性 → 辅助功能」中授予 Python/Terminal 权限\n2. 重启应用程序后再试")
         
     def stop_recording(self):
         """停止录制"""

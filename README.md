@@ -2,6 +2,8 @@
 
 一个简单轻量的跨平台鼠标操作录制和回放工具，支持 Windows、macOS 和 Linux。
 
+> ⚠️ **macOS 用户注意**：如果遇到录制失败，请查看 [快速修复指南](QUICK_FIX_GUIDE.md) 解决权限问题（5分钟搞定）
+
 ## ✨ 功能特性
 
 - 🎥 **录制鼠标操作**：记录鼠标移动、点击、滚轮等所有操作
@@ -25,6 +27,19 @@ pip install -r requirements.txt
 ```bash
 python main.py
 ```
+
+### 3. macOS 权限检查（可选）
+
+如果在 macOS 上遇到录制失败的问题，可以运行权限检查工具：
+
+```bash
+python check_permissions.py
+```
+
+该工具会：
+- 自动检测是否有辅助功能权限
+- 提供详细的权限设置指南
+- 可选择直接打开系统设置页面
 
 ## 📖 使用说明
 
@@ -94,8 +109,24 @@ pyinstaller --onefile --name="mouse-recorder" main.py
 ## ⚠️ 注意事项
 
 1. **权限要求**：
-   - macOS 需要在"系统偏好设置 → 安全性与隐私 → 辅助功能"中授权
-   - 部分 Linux 发行版可能需要 root 权限
+   
+   **macOS 用户必读**：
+   - 本程序需要「辅助功能」权限才能录制鼠标操作
+   - 首次运行时会弹出权限提示
+   - 如果录制失败，请按以下步骤操作：
+     1. 打开「系统设置」（或「系统偏好设置」）
+     2. 进入「隐私与安全性」→「辅助功能」
+     3. 点击左下角的锁图标解锁
+     4. 在右侧列表中找到 `Python` 或 `Terminal.app`，并勾选
+     5. 如果列表中没有，点击 `+` 号手动添加：
+        - 对于 Homebrew Python: `/opt/homebrew/bin/python3`
+        - 对于系统 Python: `/usr/bin/python3`
+        - 对于 Terminal: `/System/Applications/Utilities/Terminal.app`
+     6. 重启本程序
+   
+   **Linux 用户**：
+   - 部分发行版可能需要 root 权限
+   - Ubuntu/Debian 用户可能需要安装: `sudo apt-get install python3-tk python3-dev`
 
 2. **屏幕分辨率**：
    - 录制和回放最好在相同分辨率下进行
@@ -104,6 +135,15 @@ pyinstaller --onefile --name="mouse-recorder" main.py
 3. **安全使用**：
    - 注意保护录制文件的安全
    - 谨慎回放包含敏感操作的录制
+
+## 🔧 故障排除
+
+遇到问题？请查看 [故障排除指南](TROUBLESHOOTING.md)，其中包含：
+- macOS 录制失败的解决方案
+- 权限设置详细步骤
+- 常见错误及解决方法
+- Linux 特定问题
+- 回放问题调试
 
 ## 🤝 贡献
 

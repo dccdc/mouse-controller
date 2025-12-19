@@ -5,6 +5,8 @@
 import tkinter as tk
 from tkinter import ttk, messagebox, filedialog
 import os
+import sys
+import platform
 from recorder import MouseRecorder
 from player import MousePlayer
 
@@ -28,6 +30,9 @@ class MouseRecorderApp:
         
         # 创建界面
         self._create_widgets()
+        
+        # 检查权限（仅在 macOS 上）
+        self._check_permissions()
         
         # 启动状态更新
         self._update_status()
@@ -154,10 +159,15 @@ class MouseRecorderApp:
                 messagebox.showwarning("警告", "请先停止回放！")
                 return
             
-            self.recorder.start_recording()
-            self.is_recording = True
-            self.record_btn.config(text="⏹️ 停止录制", bg="#FFA500")
-            self.status_label.config(text="状态: 正在录制...", fg="red")
+            try:
+                self.recorder.start_recording()
+                self.is_recording = True
+                self.record_btn.config(text="⏹️ 停止录制", bg="#FFA500")
+                self.status_label.config(text="状态: 正在录制...", fg="red")
+            except Exception as e:
+                messagebox.showerror("录制错误", str(e))
+                self.is_recording = False
+                return
         else:
             # 停止录制
             self.recorder.stop_recording()
@@ -266,6 +276,23 @@ class MouseRecorderApp:
         
         # 每100ms更新一次
         self.root.after(100, self._update_status)
+    
+    def _check_permissions(self):
+        """检查系统权限（macOS）"""
+        if platform.system() == "Darwin":  # macOS
+            # 显示权限提示
+            msg = (
+                "⚠️ macOS 权限提示\n\n"
+                "本程序需要「辅助功能」权限才能录制鼠标操作。\n\n"
+                "如果录制失败，请按以下步骤操作：\n"
+                "1. 打开「系统设置」\n"
+                "2. 进入「隐私与安全性」→「辅助功能」\n"
+                "3. 确保 Python 或 Terminal.app 已被授权\n"
+                "4. 重启本程序\n\n"
+                "点击「确定」开始使用"
+            )
+            # 延迟显示，确保主窗口已经加载
+            self.root.after(500, lambda: messagebox.showinfo("权限提示", msg))
     
     def on_closing(self):
         """关闭窗口时的处理"""
