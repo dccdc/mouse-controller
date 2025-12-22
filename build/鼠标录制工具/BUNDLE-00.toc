@@ -1,0 +1,3 @@
+([('鼠标录制工具',
+   '/Users/congcong.deng/mouse-controller/dist/鼠标录制工具',
+   'EXECUTABLE')],)

@@ -8,29 +8,44 @@
 
 - 🎥 **录制鼠标操作**：记录鼠标移动、点击、滚轮等所有操作
 - ▶️ **回放操作**：精确按时间轴回放录制的鼠标操作
+- 📋 **事件列表**：可视化显示所有录制的事件（新功能）
+- 🎯 **选择播放**：选择任意事件播放到该位置（新功能）
+- ⌨️ **快捷键控制**：按 F8 键快速停止播放（新功能）
 - 🔄 **循环播放**：支持无限循环自动回放
 - ⚡ **速度控制**：可调节回放速度（0.5x - 2.0x）
 - 💾 **保存/加载**：录制内容可保存为文件，方便后续使用
 - 🎨 **简洁GUI**：直观的图形界面，操作简单
 - 🌍 **跨平台**：支持 Windows、macOS、Linux
 
+> 💡 **新功能说明**：查看 [新功能使用指南](NEW_FEATURES_GUIDE.md) 了解事件列表、选择播放和快捷键的详细用法
+
 ## 🚀 快速开始
 
 ### 1. 安装依赖
 
 ```bash
+# 普通 Python 环境
 pip install -r requirements.txt
+
+# Anaconda/Miniconda 环境（推荐）
+python -m pip install -r requirements.txt
 ```
+
+> 💡 **Anaconda 用户**：详见 [Anaconda 设置指南](ANACONDA_SETUP.md)
 
 ### 2. 运行程序
 
 ```bash
+# 普通 Python 环境
 python main.py
+
+# 或在某些系统上
+python3 main.py
 ```
 
-### 3. macOS 权限检查（可选）
+### 3. macOS 权限检查（必须）
 
-如果在 macOS 上遇到录制失败的问题，可以运行权限检查工具：
+如果在 macOS 上遇到录制失败的问题，运行权限检查工具：
 
 ```bash
 python check_permissions.py
@@ -39,7 +54,7 @@ python check_permissions.py
 该工具会：
 - 自动检测是否有辅助功能权限
 - 提供详细的权限设置指南
-- 可选择直接打开系统设置页面
+- 可直接打开系统设置页面
 
 ## 📖 使用说明
 
